@@ -1,0 +1,34 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "intents": [
+        {
+          "slots": [],
+          "name": "GetNextBusIntent",
+          "id": "amzn1.ask.interactionModel.intent.3775df52ee87a41ff9271eafb9441e30d5461eed1af2a1db851673bc7d532a2c",
+          "samples": [
+            "when is the next bus",
+            "for next bus"
+          ]
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}

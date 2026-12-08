@@ -24,7 +24,7 @@
             "functionName": "myBus",
             "handler": "index.handler",
             "revisionId": "9f34d3e0-0e1f-41da-8d66-f8939b27b34d",
-            "runtime": "nodejs8.10"
+            "runtime": "nodejs24.x"
           }
         ]
       }

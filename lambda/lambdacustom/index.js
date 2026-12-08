@@ -1,51 +1,21 @@
 'use strict';
 
 const Alexa = require('ask-sdk-core');
-const https = require('https');
 
 const stopId = 12649;
 const route = 87;
 const mbtaHost = 'api-v3.mbta.com';
-const predictionsByStopPath = `/predictions?filter[stop]=${stopId}&filter[route]=${route}&sort=arrival_time&include=vehicle`
-
-console.log("My Bus...");
-testBus();
-
-function testBus() {
-  var intent = { name: 'Test Bus' };
-
-  var callback = function (attributes, response) {
-    console.log(response.outputSpeech.text);
-  }
-
-  getNextBus(intent, null, callback);
-}
+const predictionsByStopPath = `/predictions?filter[stop]=${stopId}&filter[route]=${route}&sort=arrival_time&include=vehicle`;
 
 async function getJson(host, path) {
-  var options = {
-    host,
-    path,
-  };
+  const url = `https://${host}${path}`;
+  console.log('MBTA URL: ' + host + path);
 
-  console.log("MBTA URL: " + options.host + options.path);
-
-  return new Promise((resolve, reject) => {
-    const req = https.request(options, (response) => {
-      // Continuously update stream with data
-      var body = '';
-      response.on('data', function (d) {
-        body += d;
-      });
-      response.on('end', function () {
-        // Data reception is done, do whatever with it!
-        var parsed = JSON.parse(body);
-        resolve(parsed);
-      });
-    });
-
-    req.on('error', reject);
-    req.end();
-  });
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`MBTA request failed: ${response.status}`);
+  }
+  return response.json();
 }
 
 // --------------- Functions that control the skill's behavior -----------------------
@@ -216,9 +186,7 @@ const ErrorHandler = {
 };
 
 // --------------- Main handler -----------------------
-const skillBuilder = Alexa.SkillBuilders.custom();
-
-exports.handler = skillBuilder
+const skill = Alexa.SkillBuilders.custom()
   .addRequestHandlers(
     CanFulfillIntentHandler,
     LaunchHandler,
@@ -229,21 +197,8 @@ exports.handler = skillBuilder
     SessionEndedRequestHandler,
   )
   .addErrorHandlers(ErrorHandler)
-  .lambda();
+  .create();
 
-
-// (event, context, callback) => {
-//     try {
-//         console.log(`event.session.application.applicationId=${event.session.application.applicationId}`);
-
-//         if (event.session.new) {
-//             onSessionStarted({ requestId: event.request.requestId }, event.session);
-//         }
-
-//         console.log('Request type: ', event.request.type);
-        
-//         if (event.request.type === 'CanFulfillIntentRequest') {
-//             console.log(event.request);
-//             callback(null, buildResponse({}, { canFulfill: 'YES' }));
-
-// };
+exports.handler = async (event, context) => {
+  return skill.invoke(event, context);
+};

@@ -1,0 +1,35 @@
+{
+  "askcliStatesVersion": "2020-03-31",
+  "profiles": {
+    "default": {
+      "skillId": "amzn1.ask.skill.510aa3be-67b9-41c2-a069-c5d15d331154",
+      "skillMetadata": {
+        "lastDeployHash": "ezuyIlOHAjIpjL+w6Kh/Uaf5uqI=",
+        "lastImportId": "amzn1.ask-package.import.6d9dc0f9-1c0c-4674-9a93-717282c00ab9",
+        "lastImportTimestamp": "2026-12-08T12:49:06.798Z",
+        "lastDeployType": "interaction-model"
+      },
+      "code": {
+        "default": {
+          "lastDeployHash": "cDHwl35uyypCroWd6GptpIbmh5w="
+        },
+        "lastDeployTimestamp": "2026-12-08T12:49:26.768Z"
+      },
+      "skillInfrastructure": {
+        "@ask-cli/lambda-deployer": {
+          "deployState": {
+            "default": {
+              "lambda": {
+                "arn": "arn:aws:lambda:us-east-1:094196227479:function:myBus",
+                "lastModified": "2026-12-08T12:49:25.000+0000",
+                "revisionId": "245b4614-ef41-448d-af8b-d8695b6f0fe3"
+              },
+              "iamRole": "arn:aws:iam::094196227479:role/lambda_basic_execution"
+            }
+          }
+        }
+      },
+      "deploymentStatus": "COMPLETE"
+    }
+  }
+}
